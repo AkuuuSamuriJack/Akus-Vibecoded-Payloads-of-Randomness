@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 Payloads download</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+  a.btn { display: inline-block; padding: 0.9rem 1.4rem; background: #1f6feb; color: #fff; text-decoration: none; border-radius: 0.6rem; font-weight: 600; }
+  code { background: #eee; padding: 0.1rem 0.3rem; border-radius: 0.25rem; }
+  h2 { margin-top: 2rem; }
+  .note { background: #fff7d6; border-left: 4px solid #e0b000; padding: 0.6rem 0.9rem; }
+</style>
+</head>
+<body>
+<h1>PS4 Payloads</h1>
+<p>ELF payloads for jailbroken PS4 firmware 14.05 (GoldHEN 2.4b19.2).</p>
+
+<h2>PS4 to PS5 Converter (WORKING)</h2>
+<p>Turns your PS4 into a PS5.</p>
+<p><a class="btn" href="ps4%20to%20ps5%20converter%20(WORKING).elf" download="ps4 to ps5 converter (WORKING).elf">Download ps4 to ps5 converter (WORKING).elf</a></p>
+<p>Size: 90,024 bytes. Made by AkuuuSamuriJack and Buffy (Freebuff).</p>
+
+<h2>sentient-ps4</h2>
+<p>The console shares 9 thoughts, knocks a short tune with its buzzer, then goes back to sleep.</p>
+<p><a class="btn" href="sentient_ps4.elf" download="sentient_ps4.elf">Download sentient_ps4.elf</a></p>
+<p>Size: 90,016 bytes. Made by Buffy (Freebuff).</p>
+
+<h2>Run on the PS4</h2>
+<p><b>Way 1: GoldHEN's own PayLoader (no elfldr needed).</b>
+On the PS4, open GoldHEN &rarr; Server Settings and turn on <b>Enable PayLoader Server</b> (port 9090).
+Then from the computer send the file once:
+<code>python3 send.py &lt;PS4_IP&gt; 9090 "ps4 to ps5 converter (WORKING).elf"</code></p>
+<p class="note">Do not test or scan port 9090 first. One connection that sends no payload can stop the server until you turn it off and on again in GoldHEN settings.</p>
+<p><b>Way 2: elfldr on port 9021.</b>
+Send with <code>python3 send.py &lt;PS4_IP&gt; 9021 &lt;file&gt;.elf</code>,
+or <code>nc -q0 &lt;PS4_IP&gt; 9021 &lt; &lt;file&gt;.elf</code>.
+The official <code>elfldr</code> v0.7 and the <code>elfldr</code> in WebKitty are older builds and do not start payloads on 14.05. A 14.05-capable elfldr comes with nexHEN, or build it from the <code>ps-payload-dev/elfldr-nxg</code> source.</p>
+</body>
+</html>
