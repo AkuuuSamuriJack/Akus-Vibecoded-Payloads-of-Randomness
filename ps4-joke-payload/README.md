@@ -130,7 +130,7 @@ fixed now.
 make EXTRA_CFLAGS='-DJOKE_FIRMWARE="14.05"'
 ```
 
-Other macros in `main.c`: `JOKE_STEP_MS`, `JOKE_BEEPS`, `JOKE_BEEP_GAP_MS`.
+Other tuning macros are in `main.c`.
 
 ## Notes and limits
 
