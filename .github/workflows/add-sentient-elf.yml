@@ -1,0 +1,27 @@
+name: Add sentient payload ELF
+
+on:
+  push:
+    paths:
+      - .github/workflows/add-sentient-elf.yml
+
+permissions:
+  contents: write
+
+jobs:
+  add-elf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          curl -fsSL -o sentient-ps4/sentient_ps4.elf https://ps4-joke-payload-download-z8j6bj-preview.freebuff.site/sentient_ps4.elf
+          echo "46f3ea57826246fe54405c77edc175807503968490afdd50f5b4a1d56f038fba  sentient-ps4/sentient_ps4.elf" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sentient-ps4/sentient_ps4.elf
+          if git diff --cached --quiet; then echo "already there"; exit 0; fi
+          git commit -m "Add built sentient_ps4.elf"
+          git push
