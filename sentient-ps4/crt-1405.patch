@@ -1,0 +1,32 @@
+--- a/kernel.c
++++ b/kernel.c
+@@ -1002,6 +1002,15 @@
+     KERNEL_OFFSET_VMSPACE_P_ROOT = 0; // TODO
+     break;
+ 
++  case 0x14050000:
++    KERNEL_ADDRESS_IMAGE_BASE = lstar - 0x000001C0;
++    KERNEL_ADDRESS_TARGETID   = KERNEL_ADDRESS_IMAGE_BASE + 0x021CC60D;
++    KERNEL_ADDRESS_COPYIN     = KERNEL_ADDRESS_IMAGE_BASE + 0x002BE4A0;
++    KERNEL_ADDRESS_COPYOUT    = KERNEL_ADDRESS_IMAGE_BASE + 0x002BE3B0;
++
++    KERNEL_OFFSET_VMSPACE_P_ROOT = 0; // TODO
++    break;
++
+   default:
+     if(fw < 0x14040000) {
+       return -ENOSYS;
+--- a/patch.c
++++ b/patch.c
+@@ -376,6 +376,11 @@
+     patch2 = 0x003B3BA0;
+     patch3 = 0x001FCB71;
+     break;
++  case 0x1405:
++    patch1 = 0x003B46B0;
++    patch2 = 0x003B46D0;
++    patch3 = 0x001FD361;
++    break;
+   default:
+     klog_printf("Unsupported firmware %x\n", fw);
+   }
