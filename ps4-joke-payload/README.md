@@ -17,8 +17,7 @@ Made by AkuuuSamuriJack and Buffy (Freebuff).
 
 ## Get `ps4 to ps5 converter (WORKING).elf`
 
-- Download it from https://ps4-joke-payload-download-z8j6bj-preview.freebuff.site/
-  or from GitHub Pages (after it is turned on): https://akuuusamurijack.github.io/Akus-Vibecoded-Payloads-of-Randomness/
+- Download it from GitHub Pages (after it is turned on): https://akuuusamurijack.github.io/Akus-Vibecoded-Payloads-of-Randomness/
 - Or build it with `./build.sh` (see below).
 
 The SHA-256 of `ps4 to ps5 converter (WORKING).elf` is `47b99c74441637a3fba36dcf8b7f560421341edc00ee746e18be83e45fd9d59e`.
@@ -124,12 +123,7 @@ fixed now.
 
 ### Build options
 
-```sh
-# change the firmware text
-make EXTRA_CFLAGS='-DJOKE_FIRMWARE="14.05"'
-```
-
-Other tuning macros are in `main.c`.
+Pass extra compiler flags with `EXTRA_CFLAGS`. The macros are at the top of `main.c`.
 
 ## Notes and limits
 
