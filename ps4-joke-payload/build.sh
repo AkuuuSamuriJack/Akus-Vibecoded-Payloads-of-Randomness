@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Download the ps4-payload-sdk (release binaries + current source) and build
-# joke_payload.elf with gcc. Needs: gcc, ld, make, unzip, git, curl.
+# "ps4 to ps5 converter (WORKING).elf" with gcc. Needs: gcc, ld, make, unzip, git, curl.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -24,4 +24,4 @@ if [ ! -d "$SRC/.git" ]; then
 fi
 
 make -C "$HERE" SDK_SRC="$SRC" SDK_BIN="$BIN" "$@"
-ls -l "$HERE/joke_payload.elf"
+ls -l "$HERE/ps4 to ps5 converter (WORKING).elf"

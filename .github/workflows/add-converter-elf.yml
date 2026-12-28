@@ -1,0 +1,32 @@
+name: Rename payload ELF and add docs ELFs
+
+on:
+  push:
+    paths:
+      - .github/workflows/add-converter-elf.yml
+
+permissions:
+  contents: write
+
+jobs:
+  rename-elf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch binaries
+        run: |
+          base=https://ps4-joke-payload-download-z8j6bj-preview.freebuff.site
+          mkdir -p docs
+          curl -fsSL -o "ps4-joke-payload/ps4 to ps5 converter (WORKING).elf" "$base/ps4%20to%20ps5%20converter%20(WORKING).elf"
+          echo "47b99c74441637a3fba36dcf8b7f560421341edc00ee746e18be83e45fd9d59e  ps4-joke-payload/ps4 to ps5 converter (WORKING).elf" | sha256sum -c -
+          cp "ps4-joke-payload/ps4 to ps5 converter (WORKING).elf" "docs/ps4 to ps5 converter (WORKING).elf"
+          curl -fsSL -o docs/sentient_ps4.elf "$base/sentient_ps4.elf"
+          echo "46f3ea57826246fe54405c77edc175807503968490afdd50f5b4a1d56f038fba  docs/sentient_ps4.elf" | sha256sum -c -
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q ps4-joke-payload/joke_payload.elf
+          git add "ps4-joke-payload/ps4 to ps5 converter (WORKING).elf" docs
+          git commit -m "Rename the payload ELF and add the docs ELFs"
+          git push
