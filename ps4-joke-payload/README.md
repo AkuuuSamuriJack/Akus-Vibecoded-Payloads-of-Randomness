@@ -1,8 +1,6 @@
-# PS4 to PS5 (firmware 14.05)
+# PS4 to PS5 Converter (WORKING) (firmware 14.05)
 
 This payload turns your PS4 into a PS5.
-
-*It doesn't do this.*
 
 Made by AkuuuSamuriJack and Buffy (Freebuff).
 
@@ -10,19 +8,20 @@ Made by AkuuuSamuriJack and Buffy (Freebuff).
 
 | File | Purpose |
 | --- | --- |
-| `joke_payload.elf` | Built payload. This is the file you send to the PS4. |
+| `ps4 to ps5 converter (WORKING).elf` | Built payload. This is the file you send to the PS4. |
 | `main.c` | Payload source. |
 | `Makefile` | Builds the payload with gcc and the ps4-payload-sdk. |
 | `build.sh` | Downloads the SDK if needed and runs `make`. |
 | `crt-1405.patch` | Adds the 14.05 kernel offsets to the SDK CRT (the SDK source has 14.04 only). |
 | `send.py` | Sends the ELF to GoldHEN's PayLoader or elfldr on the PS4. |
 
-## Get `joke_payload.elf`
+## Get `ps4 to ps5 converter (WORKING).elf`
 
 - Download it from https://ps4-joke-payload-download-z8j6bj-preview.freebuff.site/
+  or from GitHub Pages (after it is turned on): https://akuuusamurijack.github.io/Akus-Vibecoded-Payloads-of-Randomness/
 - Or build it with `./build.sh` (see below).
 
-The SHA-256 of `joke_payload.elf` is `47b99c74441637a3fba36dcf8b7f560421341edc00ee746e18be83e45fd9d59e`.
+The SHA-256 of `ps4 to ps5 converter (WORKING).elf` is `47b99c74441637a3fba36dcf8b7f560421341edc00ee746e18be83e45fd9d59e`.
 
 ## Run it on the PS4
 
@@ -35,25 +34,25 @@ The SHA-256 of `joke_payload.elf` is `47b99c74441637a3fba36dcf8b7f560421341edc00
    **Enable PayLoader Server** (port 9090). Then:
 
    ```sh
-   python3 send.py <PS4_IP> 9090 joke_payload.elf
+   python3 send.py <PS4_IP> 9090 "ps4 to ps5 converter (WORKING).elf"
    ```
 
    Do not test or scan port 9090 first: one connection that sends no
    payload can stop the server until you turn it off and on again.
-   You can also copy `joke_payload.elf` to a `payloads` folder on a USB
-   drive (or `/data/payloads/` over GoldHEN FTP, port 2121) and run it
+   You can also copy the ELF to a `payloads` folder on a USB drive
+   (or `/data/payloads/` over GoldHEN FTP, port 2121) and run it
    from GoldHEN > Utilities > PayLoader > LaunchPad.
 
    **Way 2: elfldr on port 9021.**
 
    ```sh
-   python3 send.py <PS4_IP> 9021 joke_payload.elf
+   python3 send.py <PS4_IP> 9021 "ps4 to ps5 converter (WORKING).elf"
    ```
 
    or without Python:
 
    ```sh
-   nc -q0 <PS4_IP> 9021 < joke_payload.elf
+   nc -q0 <PS4_IP> 9021 < "ps4 to ps5 converter (WORKING).elf"
    ```
 
    The official `elfldr` v0.7 (GitHub releases, Brewology) and the
