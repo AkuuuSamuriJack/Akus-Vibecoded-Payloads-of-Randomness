@@ -1,26 +1,10 @@
-# PS4 Joke Payload (firmware 14.05)
+# PS4 to PS5 (firmware 14.05)
 
-A prank payload for a jailbroken PS4. It shows 19 fake "hacking"
-notifications for about 45 seconds, then plays 24 beeps with the console's
-real front-panel buzzer and shows one last notification: **I ps4 your ps4**.
+This payload turns your PS4 into a PS5.
 
-It does **not** change any files, settings, saves, or kernel memory.
-When it ends, the payload process simply exits.
+*It doesn't do this.*
 
-## What it shows (in order)
-
-1. `PS4 Joke Payload 14.05: starting...`
-2. `Firmware check: 14.05 detected. New features found: 0.`
-3. `Hacking your PS4... done. Wait, that was the browser's job.`
-4. `Cleaning your browser history...` / `Removed 4,217 entries. You're welcome.`
-5. `Freeing disk space on your 500 GB drive...` / `Freed 0 bytes. Your games are still 80 GB each.`
-6. `Downloading 500 free games... 4% / 37% / 71% / 100%`
-7. `Download complete: 500 games installed.` / `Wait... all 500 are demos. Sorry.`
-8. `Installing 16 GB more RAM...` / `Done. Your PS4 now has 24 GB of RAM. (It does not.)`
-9. `Unlocking PS5 mode...` / `PS5 mode failed: PS4 detected. Sony says: buy a PS5.`
-10. `Overclocking GPU to 10 TFLOPS...` / `Done. Actual speed: the same. Your fan just got louder.`
-11. 24 short beeps from the console buzzer (`sceKernelIccSetBuzzer(1)` every 300 ms)
-12. `I ps4 your ps4`
+Made by AkuuuSamuriJack and Buffy (Freebuff).
 
 ## Files
 
@@ -31,7 +15,7 @@ When it ends, the payload process simply exits.
 | `Makefile` | Builds the payload with gcc and the ps4-payload-sdk. |
 | `build.sh` | Downloads the SDK if needed and runs `make`. |
 | `crt-1405.patch` | Adds the 14.05 kernel offsets to the SDK CRT (the SDK source has 14.04 only). |
-| `send.py` | Sends the ELF to elfldr on the PS4 (port 9021). |
+| `send.py` | Sends the ELF to GoldHEN's PayLoader or elfldr on the PS4. |
 
 ## Get `joke_payload.elf`
 
@@ -79,8 +63,7 @@ The SHA-256 of `joke_payload.elf` is `47b99c74441637a3fba36dcf8b7f560421341edc00
    source (it uses `ps-payload-dev/lib-ptrace`, which added 14.05 on
    Dec 18, 2026). There is no standalone 14.05 `elfldr` release yet.
 
-3. Watch the top-left of the PS4 screen. The notifications appear one by one,
-   then the console beeps 24 times and shows the last message.
+3. Watch the top-left of the PS4 screen.
 
 You can run it again without a reboot: just start elfldr again if it is no
 longer running and resend the file.
@@ -109,8 +92,8 @@ make verify
 ```
 
 It checks the ELF header, the entry point (`_start`), the needed
-libraries, the libkernel calls, the joke text, and that the CRT source
-has the 14.x offsets.
+libraries, the libkernel calls, the embedded text, and that the CRT
+source has the 14.x offsets.
 
 The CRT (`crt1.o`) is rebuilt from the current SDK source, because the
 v0.9 release zip predates the 13.52+ firmware offsets and its payloads
@@ -143,34 +126,19 @@ fixed now.
 ### Build options
 
 ```sh
-# speed up the notifications for testing (1000 ms between them)
-make EXTRA_CFLAGS=-DJOKE_STEP_MS=1000
+# change the firmware text
+make EXTRA_CFLAGS='-DJOKE_FIRMWARE="14.05"'
 ```
 
-```sh
-# change the beep count / gap
-make EXTRA_CFLAGS='-DJOKE_BEEPS=40 -DJOKE_BEEP_GAP_MS=250'
-```
-
-Other macro: `-DJOKE_FIRMWARE='"14.05"'` to change the firmware text.
+Other macros in `main.c`: `JOKE_STEP_MS`, `JOKE_BEEPS`, `JOKE_BEEP_GAP_MS`.
 
 ## Notes and limits
 
 - Built and verified here as an ELF (entry point `_start`, PIE, dynamic
   links to `libkernel_web.sprx` and `libSceLibcInternal.sprx`, like the
   SDK hello-world sample). I could not run it on a real PS4 in this
-  environment. The toast logic itself was tested on the host with a stub
-  `sceKernelSendNotificationRequest`.
-- The beeps use `sceKernelIccSetBuzzer(1)` from libkernel. This is the
-  same hardware buzzer that plays the start-up beep. Value 1 is a short
-  beep (the values were confirmed on PS5 hardware: 1 short, 2 error
-  tone, 3 long). I did not test the beep on a real PS4. If it does not
-  beep, your loader's process may be blocked from the ICC call, or the
-  console is muted (PS4 has no mute option for this beep, so the loader
-  is the likely cause).
-- The payload uses only `sceKernelSendNotificationRequest`,
-  `sceKernelIccSetBuzzer`, `usleep`, `vsnprintf`, and `memset`. It works
-  on any firmware the SDK CRT supports, not only 14.05.
+  environment.
+- The payload works on any firmware the SDK CRT supports, not only 14.05.
 - GoldHEN's BinLoader on port 9090 takes the old kernel `.bin` format.
   You do not need that here. On 14.05, payloads are ELF files loaded by
   elfldr (port 9021) or by the GoldHEN payloader page.
