@@ -26,7 +26,7 @@ When it ends, the payload process simply exits.
 
 | File | Purpose |
 | --- | --- |
-| `joke_payload.elf.gz` | Built payload, gzip-compressed (19 KB). Unpack it to get `joke_payload.elf`, the file you send to the PS4. |
+| `joke_payload.elf` | Built payload. This is the file you send to the PS4. |
 | `main.c` | Payload source. |
 | `Makefile` | Builds the payload with gcc and the ps4-payload-sdk. |
 | `build.sh` | Downloads the SDK if needed and runs `make`. |
@@ -35,11 +35,8 @@ When it ends, the payload process simply exits.
 
 ## Get `joke_payload.elf`
 
-Pick one:
-
-- Unpack `joke_payload.elf.gz`: `gzip -d joke_payload.elf.gz` (on Windows: `tar -xf joke_payload.elf.gz`, or use 7-Zip).
 - Download it from https://ps4-joke-payload-download-z8j6bj-preview.freebuff.site/
-- Build it with `./build.sh` (see below).
+- Or build it with `./build.sh` (see below).
 
 The SHA-256 of `joke_payload.elf` is `47b99c74441637a3fba36dcf8b7f560421341edc00ee746e18be83e45fd9d59e`.
 
